@@ -25,7 +25,7 @@ The extracted directory contains:
 
 ## Requirements
 
-- Required commands: `qemu-system-aarch64`, `ip`, `nft`, `python3`, `flock`, `telnet`
+- Required commands: `qemu-system-aarch64`, `ip`, `nft`, `python3`, `flock`, `telnet`, `timeout`
 - `/dev/net/tun` must be available for the TAP devices
 - The access examples also use `ping` and `curl`
 - `network-init.sh` requires root; about 2 GB RAM and 1 GB free disk

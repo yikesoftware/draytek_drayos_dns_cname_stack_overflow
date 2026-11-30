@@ -241,8 +241,8 @@ sudo ip netns exec v2962-test python3 ./poc.py --platform x86 --action deluser -
 Verify the login is rejected:
 
 ```sh
-sudo ip netns exec v2962-test telnet 192.168.102.15
-# no login prompt: the WAN Telnet service is disabled
+sudo ip netns exec v2962-test timeout 5 telnet 192.168.102.15
+# no login prompt: connection fails or times out
 ```
 
 ### 4.2 Real Device Hardware
@@ -273,8 +273,8 @@ sudo python3 ./poc.py --platform cavium --action deluser --target-ip <WAN1_IP>
 Verify the login is rejected:
 
 ```sh
-telnet <WAN1_IP>
-# no login prompt: the WAN Telnet service is disabled
+timeout 5 telnet <WAN1_IP>
+# no login prompt: connection fails or times out
 ```
 
 A normal MUSDK/DPDK boot uses `cavium`; if DPDK is disabled (`bootdpdk=0`), use `--platform xdpdk`. The stack addresses must be verified against the device firmware. The PoC persists its configuration with `sys commit`; restore or reset the device after testing.
