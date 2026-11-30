@@ -228,7 +228,7 @@ Verify the login:
 
 ```sh
 sudo ip netns exec v2962-test telnet 192.168.102.15
-# Username: superadmin
+# Account: superadmin
 # Password: qwe123!@#
 ```
 
@@ -242,6 +242,7 @@ Verify the login is rejected:
 
 ```sh
 sudo ip netns exec v2962-test telnet 192.168.102.15
+# no login prompt: the WAN Telnet service is disabled
 ```
 
 ### 4.2 Real Device Hardware
@@ -259,7 +260,7 @@ Verify the login:
 
 ```sh
 telnet <WAN1_IP>
-# Username: superadmin
+# Account: superadmin
 # Password: qwe123!@#
 ```
 
@@ -273,6 +274,7 @@ Verify the login is rejected:
 
 ```sh
 telnet <WAN1_IP>
+# no login prompt: the WAN Telnet service is disabled
 ```
 
 A normal MUSDK/DPDK boot uses `cavium`; if DPDK is disabled (`bootdpdk=0`), use `--platform xdpdk`. The stack addresses must be verified against the device firmware. The PoC persists its configuration with `sys commit`; restore or reset the device after testing.
