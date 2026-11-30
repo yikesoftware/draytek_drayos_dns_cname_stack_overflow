@@ -278,4 +278,3 @@ The exploit turns the overflow into a controlled call chain on the DrayOS WAN ta
 
 4. **Stack restoration.** After the wrapper returns, a vendor restore gadget (`0x402BC790`) loads `x29`/`x30` from the fake frame, advances SP to the original `if_task_lan` frame (`0x448E4C90`), and returns to the LAN event loop (`0x4093EED8`). The WAN task survives and can process the next DNS response, which is what makes the multi-command sequence possible.
 
-Addresses above follow the tested x86 emulation profile; `--platform cavium`/`xdpdk` applies the corresponding stack shift.
